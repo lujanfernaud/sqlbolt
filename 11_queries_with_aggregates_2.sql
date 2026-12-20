@@ -16,5 +16,6 @@ GROUP by role;
   SELECT role,
          SUM(years_employed) AS total_years_employed
     FROM employees
-GROUP BY role
-  HAVING role = 'Engineer';
+    WHERE role = 'Engineer'
+GROUP BY role; --Using WHERE is more efficient than HAVING as it filters Engineer before actually aggregating, saving efforts
+  
